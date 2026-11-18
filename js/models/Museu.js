@@ -39,17 +39,19 @@ export class Museu extends PuntInteres {
 
   preuIva() {
     const preuNum = parseFloat(this.preu);
+    // Si el preu és 0 o buit, retorna entrada gratuïta
     if (!preuNum || preuNum === 0) {
       return "Entrada gratuïta";
     }
 
-    const tipusIva = IVA[this.codi];
-    if (tipusIva !== undefined) {
-      const preuAmbIva = (preuNum * (1 + tipusIva)).toFixed(2).replace(".", ",");
-      return `${preuAmbIva}${this.moneda} (IVA)`;
+    const preuFormatat = preuNum.toFixed(2).replace(".", ",");
+
+    // Si el país té IVA definit al config, mostrem (IVA); si no, (no IVA)
+    // En cap cas es multiplica el preu: es mostra el preu original del CSV
+    if (IVA[this.codi] !== undefined) {
+      return `${preuFormatat}${this.moneda} (IVA)`;
     } else {
-      const preuSenseIva = preuNum.toFixed(2).replace(".", ",");
-      return `${preuSenseIva}${this.moneda} (no IVA)`;
+      return `${preuFormatat}${this.moneda} (no IVA)`;
     }
   }
 }
