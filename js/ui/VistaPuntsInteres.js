@@ -88,7 +88,35 @@ export function deletePuntoInteres(id) {
   aplicarFiltres();
 }
 
-// 6. Aplicar filtres (Tipus, Nom) i ordenació mitjançant LlistaPuntsInteres
+// 6. Centrar el mapa i fer zoom en clicar sobre una targeta
+function onCardClick(punto, targetaElement) {
+  // Ressaltar la targeta activa
+  document.querySelectorAll(".punto-interes").forEach((el) => {
+    el.classList.remove("card-active");
+  });
+  targetaElement.classList.add("card-active");
+
+  const lat = parseFloat(punto.latitud);
+  const lng = parseFloat(punto.longitud);
+
+  if (!isNaN(lat) && !isNaN(lng) && mapa) {
+    mapa.establirVista(lat, lng, 16);
+    if (punto.marker) {
+      punto.marker.openPopup();
+    }
+  }
+}
+
+// Retorna l'emoji segons el tipus de punt
+function obtenirIconaTipus(tipus = "") {
+  const t = tipus.toLowerCase();
+  if (t.includes("atraccio") || t.includes("atracció")) return "🎡";
+  if (t.includes("museu")) return "🏛️";
+  if (t.includes("espai") || t.includes("parc") || t.includes("jardi")) return "🌳";
+  return "📍";
+}
+
+// 7. Aplicar filtres (Tipus, Nom) i ordenació mitjançant LlistaPuntsInteres
 export function aplicarFiltres() {
   const tipusSeleccionat = selectTipus ? selectTipus.value : "";
   const ordre = selectOrdenacio ? selectOrdenacio.value : "asc";
@@ -101,7 +129,7 @@ export function aplicarFiltres() {
   renderPuntos(ordenats);
 }
 
-// 7. Renderitzar llista i marcadors al mapa mitjançant Components i Mapa
+// 8. Renderitzar llista i marcadors al mapa mitjançant Components i Mapa
 export function renderPuntos(llista = gestorLlista.punts) {
   content.replaceChildren();
 
@@ -116,8 +144,12 @@ export function renderPuntos(llista = gestorLlista.punts) {
   }
 
   llista.forEach((punto) => {
-    // --- Targeta al DOM amb la classe Components ---
-    const targeta = Components.crearTargetaPunt(punto, deletePuntoInteres);
+    // --- Targeta al DOM amb interacció de clic per centrar i fer zoom ---
+    const targeta = Components.crearTargetaPunt(
+      punto,
+      deletePuntoInteres,
+      onCardClick,
+    );
     content.appendChild(targeta);
 
     // --- Marcador al mapa mitjançant la classe Mapa ---
@@ -127,11 +159,45 @@ export function renderPuntos(llista = gestorLlista.punts) {
     if (!isNaN(lat) && !isNaN(lng) && mapa) {
       const direccio = punto.direcció || punto.direccio || "Sense adreça";
       const popupHtml = `<b>${punto.nom}</b><br>${direccio}<br>Puntuació: ${punto.puntuacio || "N/A"}`;
-      const marker = mapa.afegirMarcador(lat, lng, popupHtml);
+      const emoji = obtenirIconaTipus(punto.tipus);
+      const marker = mapa.afegirMarcador(lat, lng, popupHtml, emoji);
 
       if (marker) {
         punto.marker = marker;
         marcadorsActuals.push(marker);
+
+        // Hover targeta -> salta/bota el pin al mapa per ensenyar on està
+        targeta.addEventListener("mouseenter", () => {
+          const el = marker.getElement();
+          if (el) {
+            const pinInner = el.querySelector(".pin-inner");
+            if (pinInner) pinInner.classList.add("pin-bounce");
+          }
+        });
+        targeta.addEventListener("mouseleave", () => {
+          const el = marker.getElement();
+          if (el) {
+            const pinInner = el.querySelector(".pin-inner");
+            if (pinInner) pinInner.classList.remove("pin-bounce");
+          }
+        });
+
+        // Hover pin al mapa -> ressalta la targeta a la llista
+        marker.on("mouseover", () => {
+          targeta.classList.add("card-hover-from-pin");
+        });
+        marker.on("mouseout", () => {
+          targeta.classList.remove("card-hover-from-pin");
+        });
+
+        // Clic al pin -> activa targeta i fa scroll suau fins a ella
+        marker.on("click", () => {
+          document.querySelectorAll(".punto-interes").forEach((c) => {
+            c.classList.remove("card-active");
+          });
+          targeta.classList.add("card-active");
+          targeta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
       }
     }
   });

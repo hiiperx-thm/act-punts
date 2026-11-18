@@ -11,10 +11,15 @@ export class Components {
   /**
    * Crea la targeta d'un punt d'interès per a la llista
    */
-  static crearTargetaPunt(punto, onDelete) {
+  static crearTargetaPunt(punto, onDelete, onCardClick = null) {
     const puntoDiv = document.createElement("div");
     puntoDiv.classList.add("punto-interes");
     puntoDiv.dataset.id = punto.id;
+
+    // Event de clic a la targeta per interactuar i fer zoom al mapa
+    if (onCardClick) {
+      puntoDiv.addEventListener("click", () => onCardClick(punto, puntoDiv));
+    }
 
     const tipusClass = punto.tipus ? punto.tipus.toLowerCase() : "default";
     puntoDiv.classList.add(tipusClass);
@@ -29,7 +34,10 @@ export class Components {
     deleteBtn.textContent = "delete";
     deleteBtn.type = "button";
     deleteBtn.classList.add("neo-btn", "btn-delete");
-    deleteBtn.addEventListener("click", () => onDelete(punto.id));
+    deleteBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); // Evita fer zoom en clicar el botó eliminar
+      onDelete(punto.id);
+    });
 
     cardHeader.append(nom, deleteBtn);
 
