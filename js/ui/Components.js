@@ -1,7 +1,8 @@
 import { Atraccio } from "../models/Atraccio.js";
 import { Museu } from "../models/Museu.js";
 import { Espai } from "../models/Espai.js";
-import { formatarNumero } from "../utils/calculs.js";
+import { formatarNumero, animarComptador } from "../utils/calculs.js";
+import { interpretarTemps } from "../services/ApiMeteo.js";
 
 // Classe Components (Millora)
 // Gestiona la creació dels elements visuals del DOM mitjançant createElement
@@ -56,46 +57,75 @@ export class Components {
   static crearTargetaCiutat(ciutat, codi, habitants, temps) {
     const ciutatBox = document.createElement("div");
     ciutatBox.id = "ciutatInfo";
-    ciutatBox.classList.add("info-card");
+    ciutatBox.classList.add("ciutat-card");
 
     const bandera = codi === "ESP" ? "🇪🇸" : codi === "GB" ? "🇬🇧" : "🌐";
-    const tempText =
-      temps && temps.temperature !== undefined
-        ? `${temps.temperature}°C`
-        : "Sense dades";
-    const habText = formatarNumero(habitants);
 
-    const filaCiutat = document.createElement("div");
-    filaCiutat.classList.add("card-fila");
-    const lblCiutat = document.createElement("span");
-    lblCiutat.classList.add("card-label");
-    lblCiutat.textContent = "Ciutat";
-    const valCiutat = document.createElement("span");
-    valCiutat.classList.add("card-value");
-    valCiutat.textContent = `${bandera} ${ciutat || "Sense ciutat"}`;
-    filaCiutat.append(lblCiutat, valCiutat);
+    // Header amb el nom de la ciutat i bandera
+    const header = document.createElement("div");
+    header.classList.add("ciutat-header");
 
-    const filaHab = document.createElement("div");
-    filaHab.classList.add("card-fila");
+    const nom = document.createElement("h2");
+    nom.classList.add("ciutat-nom");
+    nom.textContent = `${bandera} ${ciutat || "Sense ciutat"}`;
+    header.appendChild(nom);
+
+    // Grid d'estadístiques
+    const grid = document.createElement("div");
+    grid.classList.add("ciutat-grid");
+
+    // Habitants
+    const statHab = document.createElement("div");
+    statHab.classList.add("ciutat-stat");
     const lblHab = document.createElement("span");
-    lblHab.classList.add("card-label");
-    lblHab.textContent = "Habitants";
+    lblHab.classList.add("ciutat-stat-lbl");
+    lblHab.textContent = "👥 Habitants";
     const valHab = document.createElement("span");
-    valHab.classList.add("card-value");
-    valHab.textContent = habText;
-    filaHab.append(lblHab, valHab);
+    valHab.classList.add("ciutat-stat-val");
+    if (typeof habitants === "number") {
+      valHab.textContent = "0";
+      animarComptador(valHab, habitants, 900, true);
+    } else {
+      valHab.textContent = habitants || "Sense dades";
+    }
+    statHab.append(lblHab, valHab);
+    grid.appendChild(statHab);
 
-    const filaTemps = document.createElement("div");
-    filaTemps.classList.add("card-fila");
+    // Temps (amb descripció)
+    let tempText = "Sense dades";
+    let descTemps = "";
+    if (temps && temps.temperature !== undefined) {
+      const infoW = interpretarTemps(temps.weathercode);
+      tempText = `${infoW.icon} ${temps.temperature}°C`;
+      descTemps = infoW.text;
+    }
+
+    const statTemps = document.createElement("div");
+    statTemps.classList.add("ciutat-stat");
     const lblTemps = document.createElement("span");
-    lblTemps.classList.add("card-label");
-    lblTemps.textContent = "Temps";
+    lblTemps.classList.add("ciutat-stat-lbl");
+    lblTemps.textContent = `🌡️ Temps ${descTemps ? `(${descTemps})` : ""}`;
     const valTemps = document.createElement("span");
-    valTemps.classList.add("card-value");
+    valTemps.classList.add("ciutat-stat-val");
     valTemps.textContent = tempText;
-    filaTemps.append(lblTemps, valTemps);
+    statTemps.append(lblTemps, valTemps);
+    grid.appendChild(statTemps);
 
-    ciutatBox.append(filaCiutat, filaHab, filaTemps);
+    // Vent
+    if (temps && temps.windspeed !== undefined) {
+      const statVent = document.createElement("div");
+      statVent.classList.add("ciutat-stat", "stat-full");
+      const lblVent = document.createElement("span");
+      lblVent.classList.add("ciutat-stat-lbl");
+      lblVent.textContent = "💨 Velocitat del vent";
+      const valVent = document.createElement("span");
+      valVent.classList.add("ciutat-stat-val");
+      valVent.textContent = `${temps.windspeed} km/h`;
+      statVent.append(lblVent, valVent);
+      grid.appendChild(statVent);
+    }
+
+    ciutatBox.append(header, grid);
     return ciutatBox;
   }
 

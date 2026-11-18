@@ -48,3 +48,17 @@ export const obtenirTemps = async (latitude, longitude) => {
     return null;
   }
 };
+
+/**
+ * Tradueix el weathercode d'Open-Meteo a text en català i emoji
+ */
+export function interpretarTemps(code) {
+  if (code === 0) return { text: "Assolellat", icon: "☀️" };
+  if (code >= 1 && code <= 3) return { text: "Ennuvolat", icon: "⛅" };
+  if (code === 45 || code === 48) return { text: "Boira", icon: "🌫️" };
+  if (code >= 51 && code <= 67) return { text: "Pluja", icon: "🌧️" };
+  if (code >= 71 && code <= 77) return { text: "Neu", icon: "❄️" };
+  if (code >= 80 && code <= 82) return { text: "Xàfecs", icon: "🌦️" };
+  if (code >= 95) return { text: "Tempesta", icon: "⛈️" };
+  return { text: "Clar", icon: "🌤️" };
+}
