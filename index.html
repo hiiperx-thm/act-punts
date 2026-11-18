@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa i Dades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"
+        }
+      }
+    </script>
+    <script type="module" src="js/app.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="left">
+        <div class="top-bar">
+          <div class="labels-row">
+            <p class="filter-label">Tipus</p>
+            <p class="filter-label">Ordenació</p>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <select class="neo-select" name="tipus" id="tipus">
+            <option value="">Tots els tipus</option>
+            <!-- Sense info -->
+          </select>
+          <select class="neo-select" name="ordenacio" id="ordenacio">
+            <option value="asc">Ascendent</option>
+            <option value="desc">Descendent</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            class="neo-input"
+            id="searchInput"
+            placeholder="Filtrar per nom..."
+          />
+        </div>
+
+        <div class="info-container">
+          <p class="empty-msg">No hi ha informació per mostrar</p>
+          <!-- Aquí s'injectaran les targetes de dades amb JS -->
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-content">
+            <p class="total-counter">Numero total: <span>0</span></p>
+            <button type="button" class="neo-btn btn-danger" id="clearBtn">
+              Netejar tot
+            </button>
+          </div>
+        </div>
+
+        <div class="file-upload-wrapper">
+          <label for="fileInput" class="file-dropzone">
+            <span class="file-icon">📂</span>
+            <span class="file-text"
+              >Arrossega un fitxer CSV aquí o fes clic per carregar</span
+            >
+            <input
+              type="file"
+              class="neo-file-input"
+              id="fileInput"
+              accept=".csv"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="right" id="map">
+        <!-- Mapa Leaflet -->
+        <div class="map-placeholder">Contenidor del Mapa Leaflet</div>
+      </div>
+    </div>
+  </body>
+</html>

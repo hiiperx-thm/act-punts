@@ -1,0 +1,28 @@
+import { Marker } from "leaflet";
+
+// Geolocalització de l'usuari
+export function initGeolocation(map) {
+  const setDefaultMarker = (lat, lng, label) => {
+    new Marker([lat, lng]).addTo(map).bindPopup(`<b>${label}</b>`).openPopup();
+  };
+
+  if (!navigator.geolocation) {
+    console.error("Geolocation is not supported by this browser.");
+    setDefaultMarker(41.4022889, 2.1942954, "Ubicació per defecte");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      setDefaultMarker(
+        position.coords.latitude,
+        position.coords.longitude,
+        "Estàs aquí",
+      );
+    },
+    (error) => {
+      console.error("Error getting geolocation:", error);
+      setDefaultMarker(41.4022889, 2.1942954, "Ubicació per defecte");
+    },
+  );
+}

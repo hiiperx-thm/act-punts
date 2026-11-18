@@ -1,0 +1,521 @@
+:root {
+  /* Paleta Modo Claro Neobrutalista */
+  --bg-main: #f4f1ea; /* Crema / Papel cálido */
+  --bg-panel: #ffffff; /* Blanco puro para contraste de paneles */
+  --bg-card: #fffdf7; /* Blanco hueso suave */
+  --text-primary: #0f0f0f; /* Negro tinta */
+  --text-muted: #52525b; /* Gris oscuro legible */
+
+  /* Colores de Acento Vibrantes */
+  --accent-yellow: #fde047; /* Amarillo marcador */
+  --accent-cyan: #67e8f9; /* Cian brillante */
+  --accent-mint: #a7f3d0; /* Verde menta */
+  --accent-pink: #f9a8d4; /* Rosa chicle */
+  --accent-danger: #fda4af; /* Coral suave */
+
+  /* Bordes y Sombras Sólidas */
+  --border-color: #000000;
+  --shadow-color: #000000;
+  --border-width: 3px;
+  --shadow-offset: 4px;
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background-color: var(--bg-main);
+  /* Patrón sutil de puntos brutalista en el fondo */
+  background-image: radial-gradient(#000000 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  padding: 16px;
+  gap: 20px;
+}
+
+.left {
+  width: 440px;
+  min-width: 360px;
+  background-color: var(--bg-panel);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.right {
+  flex: 1;
+  background-color: var(--bg-panel);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- CABECERA Y ETIQUETAS --- */
+.top-bar .labels-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.filter-label {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--border-color);
+  padding: 2px 8px;
+  border-radius: 2px;
+  width: fit-content;
+}
+
+/* --- SELECTORES E INPUTS --- */
+.filters-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.neo-select,
+.neo-input {
+  width: 100%;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--shadow-color);
+  outline: none;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.1s ease;
+}
+
+.neo-select {
+  cursor: pointer;
+}
+
+.neo-select:focus,
+.neo-input:focus {
+  background-color: #ffffff;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--accent-cyan);
+  transform: translate(-1px, -1px);
+}
+
+.neo-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* --- CONTENEDOR DE INFORMACIÓN / LISTA --- */
+.info-container {
+  flex: 1;
+  background-color: var(--bg-main);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-msg {
+  margin: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-panel);
+  text-align: center;
+  padding: 20px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+}
+
+/* Clase extra lista para cuando pintes ítems con JS */
+.info-card {
+  background-color: var(--bg-panel);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  padding: 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background-color 0.1s ease;
+}
+
+.info-card:hover {
+  background-color: var(--accent-mint);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+
+/* --- PIE DE PANEL Y BOTÓN --- */
+.footer-bar {
+  background-color: var(--accent-cyan);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.total-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.total-counter span {
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  padding: 2px 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  margin-left: 4px;
+}
+
+.neo-btn {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.btn-danger {
+  background-color: var(--accent-danger);
+  color: var(--text-primary);
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--shadow-color);
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+/* --- ZONA DE CARGA DE CSV --- */
+.file-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px;
+  background-color: var(--accent-yellow);
+  border: var(--border-width) dashed var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.file-dropzone:hover {
+  background-color: var(--accent-pink);
+  border-style: solid;
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  transform: translate(-2px, -2px);
+}
+
+.file-dropzone.drag-active {
+  background-color: var(--accent-mint);
+  border-style: solid;
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  transform: scale(1.02);
+}
+
+.file-icon {
+  font-size: 1.5rem;
+}
+
+.file-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.neo-file-input {
+  display: none;
+}
+
+/* --- TARGETES PUNTS D'INTERÈS --- */
+.punto-interes {
+  background-color: var(--bg-panel);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.punto-interes:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+
+.punto-interes h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.punto-interes p {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.punto-interes .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-delete {
+  background-color: var(--accent-danger);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  flex-shrink: 0;
+}
+
+.punto-interes .tipus-badge {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 2px;
+  width: fit-content;
+}
+
+/* Colors per tipus */
+.punto-interes.atraccio {
+  border-left: 6px solid var(--accent-cyan);
+}
+
+.punto-interes.atraccio .tipus-badge {
+  background-color: var(--accent-cyan);
+}
+
+.punto-interes.espai {
+  border-left: 6px solid var(--accent-mint);
+}
+
+.punto-interes.espai .tipus-badge {
+  background-color: var(--accent-mint);
+}
+
+.punto-interes.museu {
+  border-left: 6px solid var(--accent-yellow);
+}
+
+.punto-interes.museu .tipus-badge {
+  background-color: var(--accent-yellow);
+}
+
+.punto-interes.default {
+  border-left: 6px solid var(--accent-pink);
+}
+
+.punto-interes.default .tipus-badge {
+  background-color: var(--accent-pink);
+}
+
+/* Fila de dada: etiqueta + valor */
+.card-fila {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.card-label::after {
+  content: ":";
+}
+
+.card-value {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Missatge d'error */
+.error-msg {
+  border-color: var(--accent-danger);
+  background-color: var(--accent-danger);
+  color: var(--text-primary);
+}
+
+/* --- NOTIFICACIÓ NEOBRUTALISTA (TOAST) --- */
+.neo-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background-color: var(--accent-danger);
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 20px;
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInToast 0.2s ease-out;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes slideInToast {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Eliminar card-puntuacio (ja no s'utilitza) */
+
+/* --- MAPA LEAFLET --- */
+.map-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 850px) {
+  body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .container {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .left {
+    width: 100%;
+    min-width: unset;
+    box-shadow: 4px 4px 0px var(--shadow-color);
+    overflow-y: visible;
+  }
+
+  .right {
+    width: 100%;
+    height: 400px;
+    min-height: 300px;
+    box-shadow: 4px 4px 0px var(--shadow-color);
+  }
+
+  .neo-select,
+  .neo-input {
+    box-shadow: 3px 3px 0px var(--shadow-color);
+  }
+
+  .file-dropzone {
+    padding: 12px;
+  }
+
+  .file-text {
+    font-size: 0.75rem;
+  }
+
+  .footer-content {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .neo-btn {
+    font-size: 0.8rem;
+    padding: 7px 12px;
+  }
+}
