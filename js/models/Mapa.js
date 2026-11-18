@@ -53,23 +53,12 @@ export class Mapa {
     return this.#map;
   }
 
-  afegirMarcador(lat, lng, popupHtml = "", iconEmoji = "", obrirPopup = false) {
+  afegirMarcador(lat, lng, popupHtml = "", obrirPopup = false) {
     if (!this.#map) return null;
     const L = window.L;
     if (!L) return null;
 
-    let markerOptions = {};
-    if (iconEmoji) {
-      markerOptions.icon = L.divIcon({
-        className: "custom-map-pin",
-        html: `<div class="pin-inner">${iconEmoji}</div>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18],
-        popupAnchor: [0, -18],
-      });
-    }
-
-    const marker = L.marker([lat, lng], markerOptions).addTo(this.#map);
+    const marker = L.marker([lat, lng]).addTo(this.#map);
     if (popupHtml) {
       marker.bindPopup(popupHtml);
       if (obrirPopup) marker.openPopup();

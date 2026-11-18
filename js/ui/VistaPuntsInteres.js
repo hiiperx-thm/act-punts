@@ -107,15 +107,6 @@ function onCardClick(punto, targetaElement) {
   }
 }
 
-// Retorna l'emoji segons el tipus de punt
-function obtenirIconaTipus(tipus = "") {
-  const t = tipus.toLowerCase();
-  if (t.includes("atraccio") || t.includes("atracció")) return "🎡";
-  if (t.includes("museu")) return "🏛️";
-  if (t.includes("espai") || t.includes("parc") || t.includes("jardi")) return "🌳";
-  return "📍";
-}
-
 // 7. Aplicar filtres (Tipus, Nom) i ordenació mitjançant LlistaPuntsInteres
 export function aplicarFiltres() {
   const tipusSeleccionat = selectTipus ? selectTipus.value : "";
@@ -152,37 +143,30 @@ export function renderPuntos(llista = gestorLlista.punts) {
     );
     content.appendChild(targeta);
 
-    // --- Marcador al mapa mitjançant la classe Mapa ---
+    // --- Marcador original de Leaflet al mapa ---
     const lat = parseFloat(punto.latitud);
     const lng = parseFloat(punto.longitud);
 
     if (!isNaN(lat) && !isNaN(lng) && mapa) {
       const direccio = punto.direcció || punto.direccio || "Sense adreça";
       const popupHtml = `<b>${punto.nom}</b><br>${direccio}<br>Puntuació: ${punto.puntuacio || "N/A"}`;
-      const emoji = obtenirIconaTipus(punto.tipus);
-      const marker = mapa.afegirMarcador(lat, lng, popupHtml, emoji);
+      const marker = mapa.afegirMarcador(lat, lng, popupHtml);
 
       if (marker) {
         punto.marker = marker;
         marcadorsActuals.push(marker);
 
-        // Hover targeta -> salta/bota el pin al mapa per ensenyar on està
+        // Hover targeta -> salta/bota el marcador al mapa per ensenyar on està
         targeta.addEventListener("mouseenter", () => {
           const el = marker.getElement();
-          if (el) {
-            const pinInner = el.querySelector(".pin-inner");
-            if (pinInner) pinInner.classList.add("pin-bounce");
-          }
+          if (el) el.classList.add("marker-bounce");
         });
         targeta.addEventListener("mouseleave", () => {
           const el = marker.getElement();
-          if (el) {
-            const pinInner = el.querySelector(".pin-inner");
-            if (pinInner) pinInner.classList.remove("pin-bounce");
-          }
+          if (el) el.classList.remove("marker-bounce");
         });
 
-        // Hover pin al mapa -> ressalta la targeta a la llista
+        // Hover marcador al mapa -> ressalta la targeta a la llista
         marker.on("mouseover", () => {
           targeta.classList.add("card-hover-from-pin");
         });
@@ -190,7 +174,7 @@ export function renderPuntos(llista = gestorLlista.punts) {
           targeta.classList.remove("card-hover-from-pin");
         });
 
-        // Clic al pin -> activa targeta i fa scroll suau fins a ella
+        // Clic al marcador -> activa targeta i fa scroll suau fins a ella
         marker.on("click", () => {
           document.querySelectorAll(".punto-interes").forEach((c) => {
             c.classList.remove("card-active");
