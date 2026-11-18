@@ -1,7 +1,6 @@
 // Constants: valors fixos de l'aplicació
 
 export const IVA = {
-  ESP: 0.21,
   GB: 0.2,
 };
 
