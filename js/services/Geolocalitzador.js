@@ -1,9 +1,10 @@
-import { Marker } from "leaflet";
-
-// Geolocalització de l'usuari
+// Geolocalització de l'usuari – Leaflet 1.9.4 (window.L global)
 export function initGeolocation(map) {
   const setDefaultMarker = (lat, lng, label) => {
-    new Marker([lat, lng]).addTo(map).bindPopup(`<b>${label}</b>`).openPopup();
+    const L = window.L;
+    if (L && map) {
+      L.marker([lat, lng]).addTo(map).bindPopup(`<b>${label}</b>`).openPopup();
+    }
   };
 
   if (!navigator.geolocation) {

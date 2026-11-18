@@ -1,4 +1,4 @@
-import { Map as LeafletMap, TileLayer, Marker, FeatureGroup } from "leaflet";
+// Classe Mapa – utilitza Leaflet 1.9.4 carregat com a global window.L
 
 export class Mapa {
   #map;
@@ -18,9 +18,15 @@ export class Mapa {
     const placeholder = document.querySelector(".map-placeholder");
     if (placeholder) placeholder.style.display = "none";
 
-    this.#map = new LeafletMap("map").setView([this.#latInit, this.#longInit], 13);
+    const L = window.L;
+    if (!L) {
+      console.error("Leaflet no s'ha carregat correctament.");
+      return;
+    }
 
-    new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    this.#map = L.map("map").setView([this.#latInit, this.#longInit], 13);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -49,7 +55,10 @@ export class Mapa {
 
   afegirMarcador(lat, lng, popupHtml = "", obrirPopup = false) {
     if (!this.#map) return null;
-    const marker = new Marker([lat, lng]).addTo(this.#map);
+    const L = window.L;
+    if (!L) return null;
+
+    const marker = L.marker([lat, lng]).addTo(this.#map);
     if (popupHtml) {
       marker.bindPopup(popupHtml);
       if (obrirPopup) marker.openPopup();
@@ -59,7 +68,10 @@ export class Mapa {
 
   ajustarZoom(markers) {
     if (!this.#map || !markers || markers.length === 0) return;
-    const group = new FeatureGroup(markers);
+    const L = window.L;
+    if (!L) return;
+
+    const group = L.featureGroup(markers);
     this.#map.fitBounds(group.getBounds(), { padding: [30, 30] });
   }
 
