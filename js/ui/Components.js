@@ -1,5 +1,6 @@
 import { Atraccio } from "../models/Atraccio.js";
 import { Museu } from "../models/Museu.js";
+import { Espai } from "../models/Espai.js";
 import { formatarNumero } from "../utils/calculs.js";
 
 // Classe Components (Millora)
@@ -39,6 +40,8 @@ export class Components {
       info.textContent = `${punto.tipus} | ${punto.horaris || "Sense horaris"} | ${punto.preuIva()} | ${publicText}`;
     } else if (punto instanceof Museu) {
       info.textContent = `${punto.tipus} | ${punto.horaris || "Sense horaris"} | ${punto.preuIva()} | ${punto.descripcio || "Sense descripció"}`;
+    } else if (punto instanceof Espai || punto.tipus === "Espai") {
+      info.textContent = `Tipus: ${punto.tipus || "Espai"}`;
     } else {
       info.textContent = `Tipus: ${punto.tipus || "Sense tipus"}`;
     }

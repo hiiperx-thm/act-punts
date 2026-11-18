@@ -16,7 +16,7 @@ export class Mapa {
   // Mètode privat per arrencar el mapa
   #inicialitzarMapa() {
     const placeholder = document.querySelector(".map-placeholder");
-    if (placeholder) placeholder.style.display = "none";
+    if (placeholder) placeholder.remove();
 
     const L = window.L;
     if (!L) {

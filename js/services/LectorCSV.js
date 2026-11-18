@@ -1,6 +1,7 @@
 import { PuntInteres } from "../models/PuntInteres.js";
 import { Atraccio } from "../models/Atraccio.js";
 import { Museu } from "../models/Museu.js";
+import { Espai } from "../models/Espai.js";
 import { normalitzarText } from "../utils/calculs.js";
 
 export function parseCSV(text) {
@@ -71,6 +72,19 @@ export function parseCSV(text) {
         );
 
       case "espai":
+        return new Espai(
+          id,
+          obj.pais,
+          obj.codi,
+          obj.ciutat,
+          obj.nom,
+          obj.direccio,
+          obj.tipus,
+          obj.latitud,
+          obj.longitud,
+          puntuacio,
+        );
+
       default:
         return new PuntInteres(
           id,

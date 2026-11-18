@@ -153,8 +153,7 @@ function mostrarNotificacio(missatge, icona = "⚠️") {
   document.body.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transform = "translateY(-10px)";
+    toast.classList.add("toast-out");
     setTimeout(() => toast.remove(), 300);
   }, 4000);
 }
