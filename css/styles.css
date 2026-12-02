@@ -342,50 +342,21 @@ body {
   flex-shrink: 0;
 }
 
-.punto-interes .tipus-badge {
-  display: inline-block;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 2px 8px;
-  border: 2px solid var(--border-color);
-  border-radius: 2px;
-  width: fit-content;
-}
-
 /* Colors per tipus */
 .punto-interes.atraccio {
   border-left: 6px solid var(--accent-cyan);
-}
-
-.punto-interes.atraccio .tipus-badge {
-  background-color: var(--accent-cyan);
 }
 
 .punto-interes.espai {
   border-left: 6px solid var(--accent-mint);
 }
 
-.punto-interes.espai .tipus-badge {
-  background-color: var(--accent-mint);
-}
-
 .punto-interes.museu {
   border-left: 6px solid var(--accent-yellow);
 }
 
-.punto-interes.museu .tipus-badge {
-  background-color: var(--accent-yellow);
-}
-
 .punto-interes.default {
   border-left: 6px solid var(--accent-pink);
-}
-
-.punto-interes.default .tipus-badge {
-  background-color: var(--accent-pink);
 }
 
 /* Fila de dada: etiqueta + valor */

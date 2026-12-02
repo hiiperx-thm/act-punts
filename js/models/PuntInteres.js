@@ -33,7 +33,7 @@ export class PuntInteres {
     this.longitud = longitud;
     this.puntuacio = puntuacio;
 
-    // Incrementamos el contador cada vez que se crea un PuntInteres (o una Atraccio)
+    // Cada instància nova compta com un element carregat
     PuntInteres.totalPuntsInteres++;
   }
 
@@ -71,5 +71,15 @@ export class PuntInteres {
 
   static obtenirTotalElements() {
     return this.totalPuntsInteres;
+  }
+
+  // Abans d'un CSV nou o en netejar: el total anterior ja no és vàlid
+  static reiniciarTotal() {
+    this.totalPuntsInteres = 0;
+  }
+
+  // L'esborrat treu un element de la llista carregada
+  static registrarBaixa() {
+    if (this.totalPuntsInteres > 0) this.totalPuntsInteres--;
   }
 }

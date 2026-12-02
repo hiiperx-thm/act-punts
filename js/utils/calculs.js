@@ -1,3 +1,5 @@
+import { IVA } from "../const/config.js";
+
 // Utilitats: funcions genèriques de càlcul i format
 
 /**
@@ -12,24 +14,19 @@ export function normalitzarText(text = "") {
 }
 
 /**
- * Formata un nombre amb separador de milers en català
+ * Preu amb l'IVA del país si el codi és a la constant IVA.
+ * Preu 0 → entrada gratuïta. Codi desconegut → preu original i "(no IVA)".
  */
-export function formatarNumero(num) {
-  if (typeof num === "number") {
-    return num.toLocaleString("ca-ES");
-  }
-  return num || "Sense dades";
-}
+export function formatarPreuAmbIva(preu, codi, moneda = "") {
+  const preuNum = parseFloat(preu);
+  if (!preuNum) return "Entrada gratuïta";
 
-/**
- * Formata un preu amb decimals i moneda
- */
-export function formatarPreu(preu, moneda = "€") {
-  const num = parseFloat(preu);
-  if (isNaN(num) || num === 0) {
-    return "Entrada gratuïta";
-  }
-  return `${num.toFixed(2).replace(".", ",")}${moneda}`;
+  const taxa = IVA[codi];
+  const ambIva = taxa !== undefined;
+  const importFinal = ambIva ? preuNum * (1 + taxa) : preuNum;
+  const text = importFinal.toFixed(2).replace(".", ",");
+
+  return `${text}${moneda} (${ambIva ? "IVA" : "no IVA"})`;
 }
 
 /**

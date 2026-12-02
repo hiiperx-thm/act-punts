@@ -6,9 +6,11 @@ export const obtenirHabitants = async (ciutat) => {
     const url = `${URL_API_GEOCODING}?name=${encodeURIComponent(ciutat)}&count=1&language=es`;
     const response = await fetch(url);
 
-    // CRITERI OBLIGATORI -> Comprovar si ha anat bé
+    // Si la petició no ha anat bé, es mostra el codi HTTP
     if (!response.ok) {
-      throw new Error(`Error en la petició: ${response.status}`);
+      const err = new Error(`Error en la petició: ${response.status}`);
+      err.codi = response.status;
+      throw err;
     }
 
     const data = await response.json();
@@ -19,9 +21,8 @@ export const obtenirHabitants = async (ciutat) => {
     }
     return "Sense dades";
   } catch (error) {
-    // CRITERI OBLIGATORI -> Catch per gestionar l'error
     console.error("Error consultant habitants:", error);
-    return null;
+    return { error: error.codi ?? error.message };
   }
 };
 
@@ -30,9 +31,11 @@ export const obtenirTemps = async (latitude, longitude) => {
     const url = `${URL_API_FORECAST}?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
     const response = await fetch(url);
 
-    // CRITERI OBLIGATORI -> Comprovar si ha anat bé
+    // Si la petició no ha anat bé, es mostra el codi HTTP
     if (!response.ok) {
-      throw new Error(`Error en la petició: ${response.status}`);
+      const err = new Error(`Error en la petició: ${response.status}`);
+      err.codi = response.status;
+      throw err;
     }
 
     const data = await response.json();
@@ -43,9 +46,8 @@ export const obtenirTemps = async (latitude, longitude) => {
     }
     return "Sense dades";
   } catch (error) {
-    // CRITERI OBLIGATORI -> Catch per gestionar l'error
     console.error("Error consultant el temps:", error);
-    return null;
+    return { error: error.codi ?? error.message };
   }
 };
 

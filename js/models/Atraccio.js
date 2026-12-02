@@ -1,5 +1,5 @@
 import { PuntInteres } from "./PuntInteres.js";
-import { IVA } from "../const/config.js";
+import { formatarPreuAmbIva } from "../utils/calculs.js";
 
 export class Atraccio extends PuntInteres {
   constructor(
@@ -39,22 +39,9 @@ export class Atraccio extends PuntInteres {
     this.moneda = moneda;
   }
 
+  // Aplica l'IVA del país (constant IVA) o deixa el preu sense IVA
   preuIva() {
-    const preuNum = parseFloat(this.preu);
-    // Si el preu és 0 o buit, retorna entrada gratuïta
-    if (!preuNum || preuNum === 0) {
-      return "Entrada gratuïta";
-    }
-
-    const preuFormatat = preuNum.toFixed(2).replace(".", ",");
-
-    // Si el país té IVA definit al config, mostrem (IVA); si no, (no IVA)
-    // En cap cas es multiplica el preu: es mostra el preu original del CSV
-    if (IVA[this.codi] !== undefined) {
-      return `${preuFormatat}${this.moneda} (IVA)`;
-    } else {
-      return `${preuFormatat}${this.moneda} (no IVA)`;
-    }
+    return formatarPreuAmbIva(this.preu, this.codi, this.moneda);
   }
 
   esApteTotPublic() {

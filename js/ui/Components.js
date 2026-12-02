@@ -1,7 +1,7 @@
 import { Atraccio } from "../models/Atraccio.js";
 import { Museu } from "../models/Museu.js";
 import { Espai } from "../models/Espai.js";
-import { formatarNumero, animarComptador } from "../utils/calculs.js";
+import { animarComptador } from "../utils/calculs.js";
 import { interpretarTemps } from "../services/ApiMeteo.js";
 
 // Classe Components (Millora)
@@ -90,7 +90,9 @@ export class Components {
     lblHab.textContent = "👥 Habitants";
     const valHab = document.createElement("span");
     valHab.classList.add("ciutat-stat-val");
-    if (typeof habitants === "number") {
+    if (habitants && habitants.error !== undefined) {
+      valHab.textContent = `Error ${habitants.error}`;
+    } else if (typeof habitants === "number") {
       valHab.textContent = "0";
       animarComptador(valHab, habitants, 900, true);
     } else {
@@ -102,7 +104,9 @@ export class Components {
     // Temps (amb descripció)
     let tempText = "Sense dades";
     let descTemps = "";
-    if (temps && temps.temperature !== undefined) {
+    if (temps && temps.error !== undefined) {
+      tempText = `Error ${temps.error}`;
+    } else if (temps && temps.temperature !== undefined) {
       const infoW = interpretarTemps(temps.weathercode);
       tempText = `${infoW.icon} ${temps.temperature}°C`;
       descTemps = infoW.text;
@@ -150,7 +154,7 @@ export class Components {
   /**
    * Crea el missatge de llista buida
    */
-  static crearMissatgeBuit(text = "No hi ha informació per mostrar") {
+  static crearMissatgeBuit(text = "No hi ha informació a mostrar") {
     const p = document.createElement("p");
     p.classList.add("empty-msg");
     p.textContent = text;

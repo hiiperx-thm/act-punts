@@ -1,29 +1,30 @@
-// Geolocalització de l'usuari – Leaflet 1.9.4 (window.L global)
-export function initGeolocation(map) {
-  const setDefaultMarker = (lat, lng, label) => {
-    const L = window.L;
-    if (L && map) {
-      L.marker([lat, lng]).addTo(map).bindPopup(`<b>${label}</b>`).openPopup();
-    }
+// Coordenades per defecte (Barcelona) si el navegador no dóna la ubicació
+const LAT_DEFECTE = 41.4022889;
+const LNG_DEFECTE = 2.1942954;
+
+// Geolocalització: centra el mapa i obre el popup "Estàs aquí"
+export function initGeolocation(mapa) {
+  const marcarUbicacio = (lat, lng) => {
+    mapa.latInit = lat;
+    mapa.longInit = lng;
+    mapa.establirVista(lat, lng);
+    mapa.afegirMarcador(lat, lng, "Estàs aquí", true);
   };
 
   if (!navigator.geolocation) {
-    console.error("Geolocation is not supported by this browser.");
-    setDefaultMarker(41.4022889, 2.1942954, "Ubicació per defecte");
+    console.error("Geolocalització no disponible. Es carrega la ubicació per defecte.");
+    marcarUbicacio(LAT_DEFECTE, LNG_DEFECTE);
     return;
   }
 
   navigator.geolocation.getCurrentPosition(
     (position) => {
-      setDefaultMarker(
-        position.coords.latitude,
-        position.coords.longitude,
-        "Estàs aquí",
-      );
+      marcarUbicacio(position.coords.latitude, position.coords.longitude);
     },
     (error) => {
-      console.error("Error getting geolocation:", error);
-      setDefaultMarker(41.4022889, 2.1942954, "Ubicació per defecte");
+      // Denegada o error: mateixa marca, sobre les coordenades per defecte
+      console.error("Error al consultar la geolocalització:", error);
+      marcarUbicacio(LAT_DEFECTE, LNG_DEFECTE);
     },
   );
 }

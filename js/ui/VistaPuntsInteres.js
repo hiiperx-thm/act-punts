@@ -1,4 +1,5 @@
 import { Mapa } from "../models/Mapa.js";
+import { PuntInteres } from "../models/PuntInteres.js";
 import { LlistaPuntsInteres } from "../models/LlistaPuntsInteres.js";
 import { Components } from "./Components.js";
 import { parseCSV } from "../services/LectorCSV.js";
@@ -21,7 +22,7 @@ const clearBtn = document.querySelector("#clearBtn");
 // 1. Inicialització del mapa fent servir la classe Mapa
 export function initMap() {
   mapa = new Mapa(41.3874, 2.1686);
-  return mapa.mapInstance;
+  return mapa;
 }
 
 // 2. Carregar informació de la ciutat (Habitants, temps i bandera)
@@ -62,9 +63,10 @@ function carregarDesplegableTipus() {
 }
 
 // 4. Actualitzar comptador total
-export function updateTotalCount(total = gestorLlista.total) {
+// El número és el d'elements carregats, no el de la llista filtrada
+export function updateTotalCount() {
   if (totalCounterSpan) {
-    totalCounterSpan.textContent = total;
+    totalCounterSpan.textContent = PuntInteres.obtenirTotalElements();
   }
 }
 
@@ -77,6 +79,8 @@ export function deletePuntoInteres(id) {
 
   const puntEliminat = gestorLlista.esborrarPerId(id);
   if (!puntEliminat) return;
+
+  PuntInteres.registrarBaixa();
 
   if (puntEliminat.marker) {
     puntEliminat.marker.remove();
@@ -130,7 +134,7 @@ export function renderPuntos(llista = gestorLlista.punts) {
 
   if (llista.length === 0) {
     content.appendChild(Components.crearMissatgeBuit());
-    updateTotalCount(0);
+    updateTotalCount();
     return;
   }
 
@@ -191,7 +195,7 @@ export function renderPuntos(llista = gestorLlista.punts) {
     mapa.ajustarZoom(marcadorsActuals);
   }
 
-  updateTotalCount(llista.length);
+  updateTotalCount();
 }
 
 // Funció auxiliar per mostrar avisos visuals (Toast)
@@ -220,6 +224,8 @@ function processarFitxer(file) {
     marcadorsActuals.forEach((m) => m.remove());
     marcadorsActuals = [];
 
+    // El constructor torna a comptar només els punts d'aquest fitxer
+    PuntInteres.reiniciarTotal();
     const puntsParsejats = parseCSV(e.target.result);
     gestorLlista.punts = puntsParsejats;
 
@@ -283,6 +289,7 @@ if (clearBtn) {
     marcadorsActuals.forEach((m) => m.remove());
     marcadorsActuals = [];
     gestorLlista.buidar();
+    PuntInteres.reiniciarTotal();
 
     if (selectTipus) selectTipus.value = "";
     if (searchInput) searchInput.value = "";
