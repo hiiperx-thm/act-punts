@@ -1,6 +1,7 @@
 // Classe Mapa – utilitza Leaflet 1.9.4 carregat com a global window.L
 
 export class Mapa {
+  // els # indiquen propietats privades de la classe
   #map;
   #latInit;
   #longInit;

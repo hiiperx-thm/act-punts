@@ -38,8 +38,7 @@ export class LlistaPuntsInteres {
 
     return this.#punts.filter((punto) => {
       const compleixTipus =
-        !tipusNorm ||
-        (punto.tipus && punto.tipus.toLowerCase() === tipusNorm);
+        !tipusNorm || (punto.tipus && punto.tipus.toLowerCase() === tipusNorm);
       const nom = (punto.nom || "").toLowerCase();
       const compleixNom = !cercaNorm || nom.includes(cercaNorm);
 
@@ -57,6 +56,7 @@ export class LlistaPuntsInteres {
     });
   }
 
+  // Retorna un conjunt amb els tipus únics de punts d'interès presents a la llista
   obtenirTipusUnics() {
     return new Set(this.#punts.map((p) => p.tipus).filter(Boolean));
   }
